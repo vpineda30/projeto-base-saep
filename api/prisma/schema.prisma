@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Paciente {
+  id             Int           @id @default(autoincrement())
+  nome           String        @map("name")
+  cpf            String?       @unique
+  senhaHash      String?       @map("password_hash")
+  emailAntigo    String?       @map("email")
+  telefoneAntigo String?       @map("phone")
+  agendamentos   Agendamento[]
+  criadoEm       DateTime      @default(now()) @map("created_at")
+  atualizadoEm   DateTime      @default(now()) @updatedAt @map("updated_at")
+
+  @@map("patients")
+}
+
+model Medico {
+  id            Int                  @id @default(autoincrement())
+  nome          String               @map("name")
+  especialidade String               @map("specialty")
+  horarios      HorarioAtendimento[]
+  agendamentos  Agendamento[]
+  criadoEm      DateTime             @default(now()) @map("created_at")
+  atualizadoEm  DateTime             @default(now()) @updatedAt @map("updated_at")
+
+  @@map("doctors")
+}
+
+model HorarioAtendimento {
+  medicoId   Int    @map("doctor_id")
+  diaSemana  String @map("weekday")
+  horaInicio String @map("start_time")
+  horaFim    String @map("end_time")
+  medico     Medico @relation(fields: [medicoId], references: [id], onDelete: Cascade)
+
+  @@id([medicoId, diaSemana, horaInicio])
+  @@map("doctor_availabilities")
+}
+
+model Agendamento {
+  id           Int      @id @default(autoincrement())
+  pacienteId   Int      @map("patient_id")
+  medicoId     Int      @map("doctor_id")
+  inicioEm     DateTime @map("starts_at")
+  status       String   @default("AGENDADA")
+  paciente     Paciente @relation(fields: [pacienteId], references: [id], onDelete: Restrict)
+  medico       Medico   @relation(fields: [medicoId], references: [id], onDelete: Restrict)
+  criadoEm     DateTime @default(now()) @map("created_at")
+  atualizadoEm DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@index([pacienteId, inicioEm])
+  @@index([medicoId, inicioEm])
+  @@map("appointments")
+}

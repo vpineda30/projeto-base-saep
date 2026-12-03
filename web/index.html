@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f8">
+    <title>Clínica Clara | Agendamentos</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="aplicacao.js" defer></script>
+  </head>
+  <body>
+    <div class="fundo-decorativo fundo-decorativo--um"></div>
+    <div class="fundo-decorativo fundo-decorativo--dois"></div>
+
+    <main class="pagina">
+      <header class="cabecalho">
+        <a class="marca" href="#" aria-label="Clínica Clara - início">
+          <span class="marca__icone" aria-hidden="true">+</span>
+          <span class="marca__texto">clínica<span>clara</span></span>
+        </a>
+        <div class="cabecalho__acoes">
+          <span id="estado-api" class="estado-api">
+            <span class="estado-api__ponto"></span>
+            Verificando API
+          </span>
+          <button id="botao-sair" class="botao botao--texto" type="button" hidden>Sair</button>
+        </div>
+      </header>
+
+      <div id="mensagem-global" class="mensagem-global" role="status" aria-live="polite" hidden></div>
+
+      <section id="tela-autenticacao" class="tela-autenticacao">
+        <div class="apresentacao">
+          <h1>Mais cuidado,<br><span>menos espera.</span></h1>
+          <p class="apresentacao__texto">Organize pacientes, médicos e horários em um só lugar. Entre para acessar o painel da clínica.</p>
+        </div>
+
+        <section class="cartao cartao-autenticacao" aria-labelledby="titulo-autenticacao">
+          <div class="cartao__cabecalho">
+            <p class="sobretitulo">BEM-VINDO(A)</p>
+            <h2 id="titulo-autenticacao">Acesse sua conta</h2>
+            <p>Entre com seu CPF ou crie seu cadastro.</p>
+          </div>
+          <div class="abas" role="tablist" aria-label="Acesso à conta">
+            <button class="aba aba--ativa" type="button" role="tab" aria-selected="true" data-aba="entrar">Entrar</button>
+            <button class="aba" type="button" role="tab" aria-selected="false" data-aba="cadastro">Criar cadastro</button>
+          </div>
+
+          <form id="form-entrar" class="formulario">
+            <label for="cpf-entrada">CPF</label>
+            <input id="cpf-entrada" name="cpf" autocomplete="username" inputmode="numeric" placeholder="000.000.000-00" required>
+            <label for="senha-entrada">Senha</label>
+            <input id="senha-entrada" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+            <button class="botao botao--principal botao--largo" type="submit">Entrar no painel <span aria-hidden="true">→</span></button>
+          </form>
+
+          <form id="form-cadastro" class="formulario" hidden>
+            <label for="nome-cadastro">Nome completo</label>
+            <input id="nome-cadastro" name="nome" autocomplete="name" placeholder="Seu nome" maxlength="200" required>
+            <label for="cpf-cadastro">CPF</label>
+            <input id="cpf-cadastro" name="cpf" inputmode="numeric" placeholder="000.000.000-00" required>
+            <label for="senha-cadastro">Crie uma senha</label>
+            <input id="senha-cadastro" name="senha" type="password" autocomplete="new-password" minlength="8" placeholder="Pelo menos 8 caracteres" required>
+            <button class="botao botao--principal botao--largo" type="submit">Criar conta <span aria-hidden="true">→</span></button>
+          </form>
+
+          <div class="configuracao-api">
+            <label for="url-api">Endereço da API</label>
+            <input id="url-api" type="url" value="http://localhost:3000" spellcheck="false">
+            <small>Altere se estiver executando a API em outro endereço.</small>
+          </div>
+        </section>
+      </section>
+
+      <section id="tela-painel" class="painel" hidden>
+        <aside class="menu-lateral">
+          <div class="menu-lateral__titulo">MENU PRINCIPAL</div>
+          <nav class="navegacao" aria-label="Navegação principal">
+            <button class="navegacao__item navegacao__item--ativa" type="button" data-tela="visao-geral">
+              <span class="icone" aria-hidden="true">◫</span> Visão geral
+            </button>
+            <button class="navegacao__item" type="button" data-tela="pacientes">
+              <span class="icone" aria-hidden="true">♙</span> Pacientes
+            </button>
+            <button class="navegacao__item" type="button" data-tela="medicos">
+              <span class="icone" aria-hidden="true">✚</span> Médicos
+            </button>
+            <button class="navegacao__item" type="button" data-tela="agendamentos">
+              <span class="icone" aria-hidden="true">▦</span> Agendamentos
+            </button>
+          </nav>
+          <div class="menu-lateral__rodape">
+            <span class="avatar" id="avatar-paciente">P</span>
+            <span class="menu-lateral__usuario">
+              <strong id="nome-usuario">Paciente</strong>
+              <small>Sessão autenticada</small>
+            </span>
+          </div>
+        </aside>
+
+        <div class="conteudo">
+          <section id="tela-visao-geral" class="tela conteudo__tela">
+            <div class="titulo-pagina">
+              <div>
+                <p class="sobretitulo">RESUMO DA CLÍNICA</p>
+                <h1>Visão geral</h1>
+                <p class="texto-suave">Acompanhe os cadastros e consultas da clínica.</p>
+              </div>
+              <button class="botao botao--principal" type="button" data-abrir-tela="agendamentos">+ Novo agendamento</button>
+            </div>
+            <div class="cartoes-resumo">
+              <article class="cartao-resumo">
+                <span class="cartao-resumo__icone cartao-resumo__icone--azul" aria-hidden="true">♙</span>
+                <div><p>Pacientes</p><strong id="resumo-pacientes">—</strong></div>
+              </article>
+              <article class="cartao-resumo">
+                <span class="cartao-resumo__icone cartao-resumo__icone--verde" aria-hidden="true">✚</span>
+                <div><p>Médicos</p><strong id="resumo-medicos">—</strong></div>
+              </article>
+              <article class="cartao-resumo">
+                <span class="cartao-resumo__icone cartao-resumo__icone--amarelo" aria-hidden="true">▦</span>
+                <div><p>Consultas agendadas</p><strong id="resumo-agendamentos">—</strong></div>
+              </article>
+            </div>
+            <article class="cartao cartao-lista">
+              <div class="secao-cabecalho">
+                <div><h2>Próximas consultas</h2><p class="texto-suave">Consultas futuras já reservadas.</p></div>
+                <button class="botao botao--secundario" type="button" data-abrir-tela="agendamentos">Ver agenda</button>
+              </div>
+              <div id="proximos-agendamentos" class="lista-vazia">Carregando agenda...</div>
+            </article>
+          </section>
+
+          <section id="tela-pacientes" class="tela conteudo__tela" hidden>
+            <div class="titulo-pagina">
+              <div><p class="sobretitulo">CADASTROS</p><h1>Pacientes</h1><p class="texto-suave">Gerencie os dados e o histórico de atendimento.</p></div>
+            </div>
+            <div class="grade-conteudo">
+              <article class="cartao cartao-formulario">
+                <div class="secao-cabecalho"><div><h2 id="titulo-form-paciente">Novo paciente</h2><p class="texto-suave">Preencha os dados do paciente.</p></div></div>
+                <form id="form-paciente" class="formulario">
+                  <input id="paciente-id" type="hidden">
+                  <label for="nome-paciente">Nome completo</label>
+                  <input id="nome-paciente" maxlength="200" required>
+                  <label for="cpf-paciente">CPF</label>
+                  <input id="cpf-paciente" inputmode="numeric" placeholder="000.000.000-00" required>
+                  <label for="senha-paciente">Senha <span class="rotulo-opcional">(opcional ao editar)</span></label>
+                  <input id="senha-paciente" type="password" minlength="8" autocomplete="new-password">
+                  <div class="acoes-formulario">
+                    <button class="botao botao--principal" type="submit">Salvar paciente</button>
+                    <button id="cancelar-edicao-paciente" class="botao botao--texto" type="button" hidden>Cancelar edição</button>
+                  </div>
+                </form>
+              </article>
+              <article class="cartao cartao-tabela">
+                <div class="secao-cabecalho"><div><h2>Pacientes cadastrados</h2><p class="texto-suave">Selecione uma ação para cada paciente.</p></div></div>
+                <div class="tabela-rolagem">
+                  <table><thead><tr><th>Nome</th><th>CPF</th><th>Ações</th></tr></thead><tbody id="tabela-pacientes"></tbody></table>
+                </div>
+                <div id="historico-paciente" class="historico" hidden></div>
+              </article>
+            </div>
+          </section>
+
+          <section id="tela-medicos" class="tela conteudo__tela" hidden>
+            <div class="titulo-pagina">
+              <div><p class="sobretitulo">EQUIPE CLÍNICA</p><h1>Médicos</h1><p class="texto-suave">Cadastre especialidades e horários de atendimento.</p></div>
+            </div>
+            <div class="grade-conteudo">
+              <article class="cartao cartao-formulario">
+                <div class="secao-cabecalho"><div><h2 id="titulo-form-medico">Novo médico</h2><p class="texto-suave">Defina os períodos de atendimento semanal.</p></div></div>
+                <form id="form-medico" class="formulario">
+                  <input id="medico-id" type="hidden">
+                  <label for="nome-medico">Nome completo</label>
+                  <input id="nome-medico" maxlength="200" required>
+                  <label for="especialidade-medico">Especialidade</label>
+                  <input id="especialidade-medico" maxlength="200" required>
+                  <div class="rotulo-secao">Horário de atendimento</div>
+                  <div class="linha-horario">
+                    <label class="campo-compacto" for="dia-horario">Dia
+                      <select id="dia-horario">
+                        <option value="0">Domingo</option><option value="1">Segunda</option><option value="2">Terça</option><option value="3">Quarta</option><option value="4">Quinta</option><option value="5">Sexta</option><option value="6">Sábado</option>
+                      </select>
+                    </label>
+                    <label class="campo-compacto" for="inicio-horario">Início
+                      <input id="inicio-horario" type="time" step="1800" value="09:00">
+                    </label>
+                    <label class="campo-compacto" for="fim-horario">Fim
+                      <input id="fim-horario" type="time" step="1800" value="12:00">
+                    </label>
+                    <button id="adicionar-horario" class="botao botao--icone" type="button" aria-label="Adicionar horário">+</button>
+                  </div>
+                  <ul id="lista-horarios" class="lista-horarios"><li class="texto-suave">Nenhum horário adicionado.</li></ul>
+                  <div class="acoes-formulario">
+                    <button class="botao botao--principal" type="submit">Salvar médico</button>
+                    <button id="cancelar-edicao-medico" class="botao botao--texto" type="button" hidden>Cancelar edição</button>
+                  </div>
+                </form>
+              </article>
+              <article class="cartao cartao-tabela">
+                <div class="secao-cabecalho"><div><h2>Médicos cadastrados</h2><p class="texto-suave">Consulte e atualize a agenda da equipe.</p></div></div>
+                <div class="tabela-rolagem">
+                  <table><thead><tr><th>Médico</th><th>Especialidade</th><th>Ações</th></tr></thead><tbody id="tabela-medicos"></tbody></table>
+                </div>
+              </article>
+            </div>
+            <article class="cartao cartao-disponibilidade">
+              <div class="secao-cabecalho"><div><h2>Consultar horários disponíveis</h2><p class="texto-suave">Veja os intervalos livres para um médico e uma data.</p></div></div>
+              <form id="form-disponibilidade" class="formulario formulario--linha">
+                <label for="medico-disponibilidade">Médico<select id="medico-disponibilidade" required></select></label>
+                <label for="data-disponibilidade">Data<input id="data-disponibilidade" type="date" required></label>
+                <button class="botao botao--principal" type="submit">Ver horários</button>
+              </form>
+              <div id="resultado-disponibilidade" class="resultado-horarios" aria-live="polite"></div>
+            </article>
+          </section>
+
+          <section id="tela-agendamentos" class="tela conteudo__tela" hidden>
+            <div class="titulo-pagina">
+              <div><p class="sobretitulo">AGENDA DA CLÍNICA</p><h1>Agendamentos</h1><p class="texto-suave">Reserve, consulte e atualize os horários das consultas.</p></div>
+            </div>
+            <div class="grade-conteudo">
+              <article class="cartao cartao-formulario">
+                <div class="secao-cabecalho"><div><h2 id="titulo-form-agendamento">Nova consulta</h2><p class="texto-suave">Escolha paciente, médico e horário.</p></div></div>
+                <form id="form-agendamento" class="formulario">
+                  <input id="agendamento-id" type="hidden">
+                  <label for="paciente-agendamento">Paciente<select id="paciente-agendamento" required></select></label>
+                  <label for="medico-agendamento">Médico<select id="medico-agendamento" required></select></label>
+                  <label for="inicio-agendamento">Data e hora<input id="inicio-agendamento" type="datetime-local" step="1800" required></label>
+                  <div class="acoes-formulario">
+                    <button class="botao botao--principal" type="submit">Salvar agendamento</button>
+                    <button id="cancelar-edicao-agendamento" class="botao botao--texto" type="button" hidden>Cancelar edição</button>
+                  </div>
+                </form>
+              </article>
+              <article class="cartao cartao-tabela cartao-tabela--agenda">
+                <div class="secao-cabecalho"><div><h2>Consultas</h2><p class="texto-suave">Use os filtros para localizar uma consulta.</p></div></div>
+                <form id="form-filtros-agendamento" class="filtros">
+                  <label for="filtro-paciente">Paciente<select id="filtro-paciente"></select></label>
+                  <label for="filtro-medico">Médico<select id="filtro-medico"></select></label>
+                  <label for="filtro-status">Status<select id="filtro-status"><option value="">Todos</option><option value="AGENDADA">Agendada</option><option value="CANCELADA">Cancelada</option><option value="CONCLUIDA">Concluída</option></select></label>
+                  <button class="botao botao--secundario" type="submit">Filtrar</button>
+                </form>
+                <div class="tabela-rolagem">
+                  <table><thead><tr><th>Data e hora</th><th>Paciente</th><th>Médico</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tabela-agendamentos"></tbody></table>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="dialogo-agendamento" class="dialogo">
+      <div class="dialogo__cabecalho">
+        <div><p class="sobretitulo">DETALHES</p><h2>Consulta</h2></div>
+        <button id="fechar-dialogo" class="botao botao--icone" type="button" aria-label="Fechar">×</button>
+      </div>
+      <div id="detalhes-agendamento"></div>
+    </dialog>
+  </body>
+</html>
